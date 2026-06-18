@@ -1,8 +1,9 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { User, Phone, MapPin, Calendar, Clock, Clipboard, Box, PlusCircle, Check, ShieldCheck, HelpCircle } from 'lucide-react';
+import { User, Phone, MapPin, Calendar, Clock, Clipboard, Box, PlusCircle, Check, ShieldCheck, HelpCircle, CircleDot } from 'lucide-react';
 import AddressAutocomplete from '../components/AddressAutocomplete';
+import { VehicleIcon, getVehicleIconType } from '../components/VehicleIcon';
 
 export default function DatLich() {
   const router = useRouter();
@@ -34,7 +35,7 @@ export default function DatLich() {
     type: 'Xe tải 500kg',
     distance: 10.5,
     basePrice: 228000,
-    icon: '🚚',
+    icon: 'truck-sm',
     dimensions: '2m x 1.3m x 1.3m'
   });
 
@@ -62,7 +63,7 @@ export default function DatLich() {
           type: order.vehicle || 'Xe tải 500kg',
           distance: order.distance || 10.5,
           basePrice: order.basePrice || 228000,
-          icon: order.icon || '🚚',
+          icon: order.icon || 'truck-sm',
           dimensions: dimensions
         });
       } else if (savedSearch) {
@@ -89,7 +90,7 @@ export default function DatLich() {
           type: search.vehicle || 'Xe tải 500kg',
           distance: search.distance || 10.5,
           basePrice: basePrice,
-          icon: search.vehicle === 'Xe máy' ? '🛵' : '🚚',
+          icon: search.vehicle === 'Xe máy' ? 'bike' : 'truck-sm',
           dimensions: dimensions
         });
       }
@@ -278,7 +279,7 @@ export default function DatLich() {
               {/* Departure (Sender) */}
               <div className="space-y-4">
                 <div className="flex items-center space-x-2 border-l-2 border-emerald-500 pl-2">
-                  <span className="text-[10px] text-emerald-600 font-bold uppercase tracking-wider">📍 ĐIỂM ĐI (NGƯỜI GỬI)</span>
+                  <span className="text-[10px] text-emerald-600 font-bold uppercase tracking-wider flex items-center space-x-1"><CircleDot className="w-3 h-3" /><span>ĐIỂM ĐI (NGƯỜI GỬI)</span></span>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Họ và tên người gửi *</label>
@@ -323,7 +324,7 @@ export default function DatLich() {
               {/* Destination (Receiver) */}
               <div className="space-y-4">
                 <div className="flex items-center space-x-2 border-l-2 border-red-500 pl-2">
-                  <span className="text-[10px] text-red-600 font-bold uppercase tracking-wider">📍 ĐIỂM ĐẾN (NGƯỜI NHẬN)</span>
+                  <span className="text-[10px] text-red-600 font-bold uppercase tracking-wider flex items-center space-x-1"><CircleDot className="w-3 h-3" /><span>ĐIỂM ĐẾN (NGƯỜI NHẬN)</span></span>
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Họ và tên người nhận *</label>
@@ -486,7 +487,7 @@ export default function DatLich() {
             <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Phương tiện đã chọn</h4>
             <div className="flex items-center space-x-3.5">
               <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-3xl shadow-inner">
-                {vehicleInfo.icon}
+                <span className="text-red-600"><VehicleIcon type={getVehicleIconType(vehicleInfo.type)} className="w-7 h-7" /></span>
               </div>
               <div>
                 <p className="font-bold text-slate-800 text-sm leading-tight">{vehicleInfo.type}</p>

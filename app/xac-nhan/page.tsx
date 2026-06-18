@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, Truck, MapPin, CreditCard, Banknote, Smartphone, Lock, ChevronRight, Package, Users, ShieldCheck } from 'lucide-react';
+import { VehicleIcon, getVehicleIconType, VehicleIconType } from '../components/VehicleIcon';
 
 interface OrderDetails {
   orderId: string;
@@ -58,7 +59,7 @@ export default function XacNhanDonHang() {
           notes: 'Nhiều đồ gỗ, tủ quần áo lớn cần bọc màng PE cẩn thận.',
           vehicle: 'Xe tải 1000kg',
           distance: 7.0,
-          icon: '🚚',
+          icon: 'truck-sm',
           extraServices: {
             bocXep: true,
             carton: true,
@@ -149,7 +150,7 @@ export default function XacNhanDonHang() {
               {/* Vehicle & services details */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div className="bg-slate-50 p-4 rounded-xl flex items-center space-x-3 border border-slate-100">
-                  <span className="text-3xl p-1 bg-white rounded-xl border border-slate-100 shadow-inner">{orderDetails.icon}</span>
+                  <span className="p-2 bg-white rounded-xl border border-slate-100 shadow-inner text-red-600"><VehicleIcon type={(orderDetails.icon as VehicleIconType) || getVehicleIconType(orderDetails.vehicle)} className="w-6 h-6" /></span>
                   <div>
                     <p className="text-[9px] text-slate-400 uppercase font-bold tracking-wider">Loại xe</p>
                     <p className="font-bold text-slate-800 mt-0.5 text-sm">{orderDetails.vehicle}</p>

@@ -1,7 +1,8 @@
 'use client';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import { Truck, Phone, MessageSquare, MapPin, AlertTriangle, ShieldCheck, Sun, Compass, Navigation, Info, XCircle, Timer, CheckCircle2 } from 'lucide-react';
+import { Truck, Phone, MessageSquare, MapPin, AlertTriangle, ShieldCheck, Sun, Compass, Navigation, Info, XCircle, Timer, CheckCircle2, User, Star, Thermometer, Check } from 'lucide-react';
+import { VehicleIcon, getVehicleIconType } from '../components/VehicleIcon';
 
 interface TrackingOrder {
   orderId: string;
@@ -88,7 +89,7 @@ export default function TheoDoiHanhTrinh() {
           notes: '',
           vehicle: 'Xe tải 500kg',
           distance: 10.5,
-          icon: '🚚',
+          icon: 'truck-sm',
           prices: {
             totalCost: 503000
           }
@@ -208,9 +209,7 @@ export default function TheoDoiHanhTrinh() {
     // Animated Driver Truck marker setup
     const truckIcon = L.divIcon({
       className: 'custom-track-truck',
-      html: `<div class="w-9 h-9 rounded-full bg-red-600 border-2 border-white shadow-lg flex items-center justify-center relative animate-pulse-ring">
-               <span class="text-white text-base">🚚</span>
-             </div>`,
+      html: `<div class="w-9 h-9 rounded-full bg-red-600 border-2 border-white shadow-lg flex items-center justify-center relative animate-pulse-ring text-white"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>`,
       iconSize: [36, 36],
       iconAnchor: [18, 18]
     });
@@ -290,7 +289,7 @@ export default function TheoDoiHanhTrinh() {
                           'bg-white border-slate-200 text-slate-400'
                         }`}
                       >
-                        {isCompleted ? '✓' : s.step}
+                        {isCompleted ? <Check className="w-3.5 h-3.5" /> : s.step}
                       </div>
                       <span className={`text-[10px] font-bold mt-2.5 ${isActive ? 'text-red-600' : 'text-slate-400'}`}>
                         {s.text}
@@ -374,16 +373,14 @@ export default function TheoDoiHanhTrinh() {
           {/* DRIVER INFO CARD */}
           <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <div className="w-14 h-14 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-2xl shadow-inner shrink-0">
-                👨‍✈️
-              </div>
+                <User className="w-7 h-7 text-slate-400" />
               <div className="min-w-0">
                 <p className="font-extrabold text-slate-800 text-sm truncate">{driver.name}</p>
                 <div className="flex flex-wrap items-center gap-2 mt-1">
                   <span className="bg-slate-50 text-slate-500 font-mono text-[9px] px-1.5 py-0.5 rounded border font-bold">
                     {driver.licensePlate}
                   </span>
-                  <span className="text-amber-500 font-extrabold text-[10px]">⭐ {driver.rating}</span>
+                  <span className="text-amber-500 font-extrabold text-[10px] flex items-center space-x-1"><Star className="w-3 h-3 fill-amber-500" /> <span>{driver.rating}</span></span>
                 </div>
               </div>
             </div>
@@ -487,7 +484,7 @@ export default function TheoDoiHanhTrinh() {
                     <span>Đường đi thông thoáng</span>
                   </div>
                   <div className="flex items-center space-x-1.5">
-                    <span>🌡️</span>
+                    <Thermometer className="w-3 h-3 text-red-500" />
                     <span>32°C - Nắng ráo</span>
                   </div>
                 </div>

@@ -3,6 +3,7 @@ import React, { useState, useEffect, Suspense, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { MapPin, Clock, Navigation, CheckCircle2, ChevronRight, Info, HelpCircle } from 'lucide-react';
 import AddressAutocomplete from '../components/AddressAutocomplete';
+import { VehicleIcon, getVehicleIconType } from '../components/VehicleIcon';
 
 const VEHICLE_PRICING = [
   { 
@@ -14,7 +15,7 @@ const VEHICLE_PRICING = [
     kmPrice: 5000,
     dimensions: "Phù hợp thùng hàng nhỏ gọn",
     waitingFee: "15.000đ/giờ",
-    icon: "🛵"
+    icon: "bike" as const
   },
   { 
     id: "xe-tai-500kg",
@@ -25,7 +26,7 @@ const VEHICLE_PRICING = [
     kmPrice: 12000,
     dimensions: "Thùng xe: 2m x 1.3m x 1.3m",
     waitingFee: "60.000đ/giờ",
-    icon: "🚚"
+    icon: "truck-sm" as const
   },
   { 
     id: "xe-tai-1000kg",
@@ -36,7 +37,7 @@ const VEHICLE_PRICING = [
     kmPrice: 15000,
     dimensions: "Thùng xe: 3m x 1.6m x 1.6m",
     waitingFee: "80.000đ/giờ",
-    icon: "🚛"
+    icon: "truck-md" as const
   },
   { 
     id: "xe-tai-2000kg",
@@ -47,7 +48,7 @@ const VEHICLE_PRICING = [
     kmPrice: 20000,
     dimensions: "Thùng xe: 4.3m x 1.8m x 1.8m",
     waitingFee: "120.000đ/giờ",
-    icon: "🚒"
+    icon: "truck-lg" as const
   }
 ];
 
@@ -343,7 +344,7 @@ function TinhGiaContent() {
                     <div>
                       <div className="flex justify-between items-start">
                         <div className="flex items-center space-x-3">
-                          <span className="text-3xl p-1 bg-slate-50 rounded-xl shadow-inner border border-slate-100">{vehicleItem.icon}</span>
+                          <span className="p-2 bg-slate-50 rounded-xl shadow-inner border border-slate-100 text-red-600"><VehicleIcon type={vehicleItem.icon} className="w-6 h-6" /></span>
                           <div>
                             <h3 className="font-bold text-slate-800 text-base leading-tight">{vehicleItem.type}</h3>
                             <span className="text-[10px] text-slate-400 font-bold uppercase mt-1 block">{vehicleItem.waitingFee} chờ</span>
@@ -452,8 +453,8 @@ function TinhGiaContent() {
               </div>
               <div className="flex justify-between">
                 <span>Loại xe vận chuyển:</span>
-                <span className="font-bold text-slate-800 flex items-center space-x-1">
-                  <span>{currentVehicleObj.icon}</span>
+                <span className="font-bold text-slate-800 flex items-center space-x-2">
+                  <span className="text-red-600"><VehicleIcon type={currentVehicleObj.icon} className="w-4 h-4" /></span>
                   <span>{selectedVehicle}</span>
                 </span>
               </div>
@@ -494,11 +495,11 @@ function TinhGiaContent() {
             
             <div className="pt-2 text-center text-[10px] text-slate-400 space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-100 font-medium">
               <p className="flex items-center justify-center space-x-1.5">
-                <span className="text-emerald-500 font-bold">✓</span>
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                 <span>Bảo hiểm tài sản đền bù 100%</span>
               </p>
               <p className="flex items-center justify-center space-x-1.5">
-                <span className="text-emerald-500 font-bold">✓</span>
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                 <span>Hỗ trợ định vị tài xế 24/7</span>
               </p>
             </div>
