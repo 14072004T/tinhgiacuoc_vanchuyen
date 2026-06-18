@@ -1,4 +1,5 @@
 'use client';
+import React from 'react';
 import { useRouter } from 'next/navigation';
 
 export default function TinhGia() {
@@ -38,10 +39,10 @@ export default function TinhGia() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
-              { type: "Xe máy", weight: "Tối đa 30kg | Giao hàng nhanh", startPrice: "15.000đ", nextPrice: "5.000đ", total: "45.000đ" },
+              { type: "Xe máy", weight: "Tối đa 30kg | Giao hàng nhanh", startPrice: "15.000đ", nextPrice: "5.000đ", total: "45.000đ", active: false },
               { type: "Xe tải 500kg", weight: "Lọt lòng: 2m x 1.3m x 1.3m", startPrice: "150.000đ", nextPrice: "12.000đ", total: "250.000đ", active: true },
-              { type: "Xe tải 1000kg", weight: "Lọt lòng: 3m x 1.6m x 1.6m", startPrice: "200.000đ", nextPrice: "15.000đ", total: "380.000đ" },
-              { type: "Xe tải 2000kg", weight: "Lọt lòng: 4.3m x 1.8m x 1.8m", startPrice: "300.000đ", nextPrice: "20.000đ", total: "550.000đ" },
+              { type: "Xe tải 1000kg", weight: "Lọt lòng: 3m x 1.6m x 1.6m", startPrice: "200.000đ", nextPrice: "15.000đ", total: "380.000đ", active: false },
+              { type: "Xe tải 2000kg", weight: "Lọt lòng: 4.3m x 1.8m x 1.8m", startPrice: "300.000đ", nextPrice: "20.000đ", total: "550.000đ", active: false },
             ].map((vehicle, idx) => (
               <div key={idx} className={`bg-white p-5 rounded-lg border-2 transition flex flex-col justify-between space-y-4 ${vehicle.active ? 'border-red-700 shadow-md' : 'border-gray-200'}`}>
                 <div>
@@ -52,7 +53,7 @@ export default function TinhGia() {
                   <p className="text-xs text-gray-400 mt-1">{vehicle.weight}</p>
                   <p className="text-[11px] text-gray-500 mt-2">Giá mở cửa: {vehicle.startPrice} | Km tiếp theo: {vehicle.nextPrice}</p>
                 </div>
-                <button onClick={() => router.push('/dat-lich')} className="w-full bg-orange-700 text-white font-bold py-2 rounded text-sm hover:bg-orange-800 transition">
+                <button type="button" onClick={() => router.push('/dat-lich')} className="w-full bg-orange-700 text-white font-bold py-2 rounded text-sm hover:bg-orange-800 transition">
                   Đặt Xe Ngay
                 </button>
               </div>
@@ -77,7 +78,7 @@ export default function TinhGia() {
               <span className="font-extrabold text-red-700 text-xl">325.000đ</span>
             </div>
           </div>
-          <button onClick={() => router.push('/dat-lich')} className="w-full bg-red-700 text-white font-bold py-3 rounded text-center block hover:bg-red-800 transition shadow">
+          <button type="button" onClick={() => router.push('/dat-lich')} className="w-full bg-red-700 text-white font-bold py-3 rounded text-center block hover:bg-red-800 transition shadow">
             XÁC NHẬN ĐẶT XE
           </button>
         </div>
