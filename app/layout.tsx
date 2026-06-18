@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/tinh-gia" className="relative py-1 hover:text-red-700 transition-colors after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-red-600 after:scale-x-0 hover:after:scale-x-100 after:transition-transform">Bảng Giá</a>
               <a href="/dat-lich" className="relative py-1 hover:text-red-700 transition-colors after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-red-600 after:scale-x-0 hover:after:scale-x-100 after:transition-transform">Đặt Lịch</a>
               <a href="/theo-doi" className="relative py-1 hover:text-red-700 transition-colors after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-red-600 after:scale-x-0 hover:after:scale-x-100 after:transition-transform">Theo Dõi</a>
-              <a href="tel:0937666323" className="relative py-1 hover:text-red-700 transition-colors after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-red-600 after:scale-x-0 hover:after:scale-x-100 after:transition-transform">Liên Hệ</a>
+              <a href="/lien-he" className="relative py-1 hover:text-red-700 transition-colors after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-red-600 after:scale-x-0 hover:after:scale-x-100 after:transition-transform">Liên Hệ</a>
             </nav>
             <a 
               href="tel:0937666323" 
@@ -61,11 +61,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
             <div className="space-y-4">
               <div className="flex items-center space-x-2 text-white font-extrabold text-lg">
-                <Truck className="w-5 h-5 text-red-500" />
-                <span>Chuyển Nhà Miền Nam</span>
+                <span className="text-xl">FOOGLE<span className="text-red-500">SEO</span></span>
               </div>
               <p className="leading-relaxed text-slate-400">
-                Đơn vị cung cấp dịch vụ chuyển nhà, chuyển văn phòng trọn gói chuyên nghiệp, uy tín hàng đầu tại TP.HCM và khu vực phía Nam.
+                SEO & Digital Marketing agency định hướng hiệu suất – Đồng hành cùng doanh nghiệp tăng trưởng vượt trội trong môi trường số.
               </p>
               <div className="flex items-center space-x-3 text-slate-200 bg-red-950/40 border border-red-900/30 px-3 py-2 rounded-lg w-fit">
                 <ShieldCheck className="w-4 h-4 text-red-500" />
@@ -76,20 +75,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="space-y-4">
               <h4 className="text-white font-bold text-sm uppercase tracking-wider">Dịch vụ</h4>
               <ul className="space-y-2.5">
-                <li><a href="/dat-lich" className="hover:text-white transition-colors">Chuyển nhà trọn gói</a></li>
-                <li><a href="/dat-lich" className="hover:text-white transition-colors">Chuyển văn phòng</a></li>
-                <li><a href="/tinh-gia" className="hover:text-white transition-colors">Báo giá thuê xe tải</a></li>
-                <li><a href="/dat-lich" className="hover:text-white transition-colors">Chuyển kho xưởng</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Dịch vụ SEO tổng thể</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Đào tạo SEO</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Thiết kế Website</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Quảng cáo Google & Facebook</a></li>
               </ul>
             </div>
             
             <div className="space-y-4">
               <h4 className="text-white font-bold text-sm uppercase tracking-wider">Thông tin thêm</h4>
               <ul className="space-y-2.5">
-                <li><a href="/tinh-gia" className="hover:text-white transition-colors">Bảng giá tham khảo</a></li>
-                <li><a href="/theo-doi" className="hover:text-white transition-colors">Theo dõi lộ trình</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Chính sách đền bù</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Điều khoản dịch vụ</a></li>
+                <li><a href="/lien-he" className="hover:text-white transition-colors">Liên hệ</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Giới thiệu</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Tuyển dụng</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Blog</a></li>
               </ul>
             </div>
             
@@ -98,22 +97,32 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <ul className="space-y-3">
                 <li className="flex items-start space-x-2.5">
                   <MapPin className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                  <span>274 Thạch Lam, Phú Thạnh, Tân Phú, TP.HCM</span>
+                  <span>Trụ sở chính: Số 46, Đường số 10, Phường 10, Quận Gò Vấp, TP.HCM</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <MapPin className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+                  <span className="text-slate-500">VP Hà Nội: 53 Lãng Yên, P. Thanh Lương, Hai Bà Trưng</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <MapPin className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+                  <span className="text-slate-500">VP Huế: 69/2 Phạm Thị Liên, P. Kim Long, TP. Huế</span>
                 </li>
                 <li className="flex items-center space-x-2.5">
                   <Phone className="w-4 h-4 text-red-500 shrink-0" />
-                  <a href="tel:0937666323" className="hover:text-white transition-colors font-semibold">0937.666.323</a>
+                  <a href="tel:0913494839" className="hover:text-white transition-colors font-semibold">091 349 48 39</a>
                 </li>
                 <li className="flex items-center space-x-2.5">
                   <Mail className="w-4 h-4 text-red-500 shrink-0" />
-                  <a href="mailto:contact@chuyennhamiennam.com" className="hover:text-white transition-colors">contact@chuyennhamiennam.com</a>
+                  <a href="mailto:info@foogleseo.com" className="hover:text-white transition-colors">info@foogleseo.com</a>
                 </li>
               </ul>
             </div>
+            
           </div>
           
-          <div className="container mx-auto px-4 mt-12 pt-8 border-t border-slate-900 text-center text-xs text-slate-500">
-            © {new Date().getFullYear()} Chuyển Nhà Miền Nam. Bảo lưu mọi quyền.
+          <div className="container mx-auto px-4 mt-12 pt-8 border-t border-slate-900 text-center text-xs text-slate-500 flex flex-col md:flex-row justify-between items-center">
+            <p>© 2026 Công Ty TNHH Công Nghệ & Truyền Thông FOOGLE - Mã số thuế: 0316314644</p>
+            <p className="mt-2 md:mt-0 flex items-center space-x-2"><span>DMCA.com Protection Status</span></p>
           </div>
         </footer>
       </body>
